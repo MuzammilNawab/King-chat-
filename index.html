@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KING CHAT</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101020;
+ color:white;
+}
+header{
+ background:#191932;
+ padding:22px;
+ text-align:center;
+ border-bottom:2px solid #8055ff;
+}
+header h1{color:#a98aff;margin:0}
+header p{color:#aaa}
+.container{padding:18px}
+.card{
+ background:#20203b;
+ padding:18px;
+ margin:15px 0;
+ border-radius:15px;
+ border:1px solid #41416b;
+}
+button{
+ background:#8055ff;
+ color:white;
+ border:0;
+ padding:13px 22px;
+ border-radius:10px;
+ font-size:16px;
+ cursor:pointer;
+}
+button:active{opacity:.8}
+h2{color:#c2aaff}
+.room{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#999;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>👑 KING CHAT</h1>
+<p>Voice Chat & Social App</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Welcome to KING CHAT</h2>
+<p>Make Friends • Enjoy Voice Chat • Have Fun</p>
+<button onclick="alert('Login system coming soon!')">
+Login / Signup
+</button>
+</div>
+
+<h2>🔥 Popular Rooms</h2>
+
+<div class="card room">
+<div>
+<h3>👑 KING ROOM</h3>
+<p>Welcome Friends</p>
+</div>
+<button onclick="joinRoom('KING ROOM')">Join</button>
+</div>
+
+<div class="card room">
+<div>
+<h3>❤️ Friendship Room</h3>
+<p>Make New Friends</p>
+</div>
+<button onclick="joinRoom('Friendship Room')">Join</button>
+</div>
+
+<div class="card room">
+<div>
+<h3>🎵 Music Room</h3>
+<p>Enjoy Together</p>
+</div>
+<button onclick="joinRoom('Music Room')">Join</button>
+</div>
+
+<div class="card">
+<h2>💰 My Wallet</h2>
+<p>Coins: 0</p>
+<p>Gifts: Coming Soon</p>
+</div>
+
+</div>
+
+<footer>
+© 2026 KING CHAT
+</footer>
+
+<script>
+function joinRoom(room){
+ alert("Welcome to " + room + "!");
+}
+</script>
+
+</body>
+</html>
