@@ -1,117 +1,155 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KING CHAT</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#101020;
- color:white;
-}
-header{
- background:#191932;
- padding:22px;
- text-align:center;
- border-bottom:2px solid #8055ff;
-}
-header h1{color:#a98aff;margin:0}
-header p{color:#aaa}
-.container{padding:18px}
-.card{
- background:#20203b;
- padding:18px;
- margin:15px 0;
- border-radius:15px;
- border:1px solid #41416b;
-}
-button{
- background:#8055ff;
- color:white;
- border:0;
- padding:13px 22px;
- border-radius:10px;
- font-size:16px;
- cursor:pointer;
-}
-button:active{opacity:.8}
-h2{color:#c2aaff}
-.room{
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-footer{
- text-align:center;
- padding:20px;
- color:#999;
-}
+body{margin:0;background:#100d1c;color:white;font-family:Arial}
+header{background:#211638;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#c49aff}
+button{background:#793ce9;color:white;border:0;padding:12px 17px;border-radius:12px;font-weight:bold}
+nav{display:flex;justify-content:space-around;background:#211638;padding:14px;position:sticky;top:0}
+nav button{background:transparent;padding:8px;font-size:13px}
+main{padding:16px}
+h2{color:#d3b6ff}
+.card{background:#211a32;border:1px solid #44305f;border-radius:16px;padding:16px;margin:13px 0}
+.room{display:flex;justify-content:space-between;align-items:center;gap:10px}
+small{color:#c1b3d7}
+input{width:100%;padding:14px;margin:8px 0;background:#211a32;color:white;border:1px solid #72529c;border-radius:10px}
+.modal{display:none;position:fixed;inset:0;background:#000c;padding:20px;align-items:center;justify-content:center}
+.modal .card{width:100%;max-width:400px}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:20px 0}
+.seat{background:#37264e;padding:17px 4px;text-align:center;border-radius:12px}
+footer{text-align:center;padding:20px;color:#aaa}
 </style>
 </head>
 <body>
-
 <header>
-<h1>👑 KING CHAT</h1>
-<p>Voice Chat & Social App</p>
+<div class="logo">👑 KING CHAT</div>
+<button onclick="login()">Login / Signup</button>
 </header>
 
-<div class="container">
+<nav>
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('rooms')">🎙 Rooms</button>
+<button onclick="show('wallet')">💰 Wallet</button>
+<button onclick="show('profile')">👤 Profile</button>
+</nav>
 
+<main>
+<section id="home">
+<h2>Welcome to KING CHAT 👑</h2>
 <div class="card">
-<h2>Welcome to KING CHAT</h2>
-<p>Make Friends • Enjoy Voice Chat • Have Fun</p>
-<button onclick="alert('Login system coming soon!')">
-Login / Signup
-</button>
+<h2>🎙 Live Voice Rooms</h2>
+<p>Meet people • Talk • Send Gifts</p>
+<button onclick="show('rooms')">Explore Rooms</button>
 </div>
-
-<h2>🔥 Popular Rooms</h2>
-
-<div class="card room">
-<div>
-<h3>👑 KING ROOM</h3>
-<p>Welcome Friends</p>
+<div class="card">
+<h2>💎 VIP Membership</h2>
+<p>VIP features and exclusive badges</p>
+<button onclick="alert('VIP membership coming soon')">Explore VIP</button>
 </div>
+<div class="card">
+<h2>🏆 Top Hosts</h2>
+<p>Discover popular room hosts</p>
+</div>
+</section>
+
+<section id="rooms" style="display:none">
+<h2>🎙 Public Voice Rooms</h2>
+<div class="card">
+<div class="room">
+<div><b>👑 KING ROOM</b><br><small>Live • 4/16 seats</small></div>
 <button onclick="joinRoom('KING ROOM')">Join</button>
 </div>
-
-<div class="card room">
-<div>
-<h3>❤️ Friendship Room</h3>
-<p>Make New Friends</p>
 </div>
-<button onclick="joinRoom('Friendship Room')">Join</button>
-</div>
-
-<div class="card room">
-<div>
-<h3>🎵 Music Room</h3>
-<p>Enjoy Together</p>
-</div>
-<button onclick="joinRoom('Music Room')">Join</button>
-</div>
-
 <div class="card">
+<div class="room">
+<div><b>💜 FRIENDS ZONE</b><br><small>Live • 2/16 seats</small></div>
+<button onclick="joinRoom('FRIENDS ZONE')">Join</button>
+</div>
+</div>
+<div class="card">
+<div class="room">
+<div><b>🌙 ISHQ KI DUNIYA</b><br><small>Live • 3/16 seats</small></div>
+<button onclick="joinRoom('ISHQ KI DUNIYA')">Join</button>
+</div>
+</div>
+</section>
+
+<section id="wallet" style="display:none">
 <h2>💰 My Wallet</h2>
-<p>Coins: 0</p>
-<p>Gifts: Coming Soon</p>
+<div class="card">
+<h2>🪙 0 Coins</h2>
+<h2>💎 0 Diamonds</h2>
+<h2>⭐ 0 Host Points</h2>
+<button onclick="alert('Secure coin purchase system coming soon')">Buy Coins</button>
+</div>
+<div class="card">
+<h3>Host Reward Rules</h3>
+<p>100 gifted coins = 30 host points</p>
+<p>5,000 host points = 2,500 coins</p>
+<button onclick="alert('Withdrawal system coming soon')">Withdraw</button>
+</div>
+</section>
+
+<section id="profile" style="display:none">
+<h2>👤 My Profile</h2>
+<div class="card">
+<h2 id="username">New Member</h2>
+<p>User Level: 1</p>
+<p>Room Level: 1</p>
+<p>VIP: Not Active</p>
+<button onclick="login()">Login / Signup</button>
+</div>
+</section>
+</main>
+
+<div class="modal" id="roomModal">
+<div class="card">
+<h2 id="roomTitle">KING ROOM</h2>
+<p>🎙 Voice Room • 4 Free Seats</p>
+<div class="seats" id="seats"></div>
+<button onclick="alert('Mic feature requires voice server integration')">🎤 Mic</button>
+<button onclick="gift()">🎁 Gift</button>
+<button onclick="alert('Private chat coming soon')">💬 Chat</button>
+<button onclick="closeRoom()">Close Room</button>
+</div>
 </div>
 
-</div>
-
-<footer>
-© 2026 KING CHAT
-</footer>
+<footer>© 2026 KING CHAT • All Rights Reserved</footer>
 
 <script>
-function joinRoom(room){
- alert("Welcome to " + room + "!");
+function show(id){
+['home','rooms','wallet','profile'].forEach(x=>{
+document.getElementById(x).style.display=x===id?'block':'none';
+});
+}
+function login(){
+let name=prompt('Enter your display name');
+if(name){
+document.getElementById('username').innerText=name;
+alert('Demo profile created! Real account registration requires backend.');
+}
+}
+function joinRoom(name){
+document.getElementById('roomTitle').innerText=name;
+document.getElementById('seats').innerHTML=
+Array.from({length:16},(_,i)=>
+'<div class="seat">'+(i<4?'🎤':'🔒')+'<br>'+(i+1)+'</div>').join('');
+document.getElementById('roomModal').style.display='flex';
+}
+function closeRoom(){
+document.getElementById('roomModal').style.display='none';
+}
+function gift(){
+alert('Gift preview: Real gifting and coin deduction require a secure backend.');
 }
 </script>
-
 </body>
-</html>
+ </html>
+ 
